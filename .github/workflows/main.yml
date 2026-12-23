@@ -1,9 +1,9 @@
-name: Build XiaoDing PriceBook V2.1
+name: Build XiaoDing PriceBook V2.2
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'XiaoDingPriceBook-V2.1-dev-Source.zip'
+      - 'XiaoDingPriceBook-V2.2-dev-Source.zip'
       - '.github/workflows/main.yml'
 jobs:
   build:
@@ -22,13 +22,13 @@ jobs:
       - name: Extract source
         run: |
           mkdir -p appsrc
-          unzip -q XiaoDingPriceBook-V2.1-dev-Source.zip -d appsrc
+          unzip -q XiaoDingPriceBook-V2.2-dev-Source.zip -d appsrc
           test -f appsrc/settings.gradle
       - name: Compile APK
         working-directory: appsrc
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: XiaoDingPriceBook-V2.1-dev-APK
+          name: XiaoDingPriceBook-V2.2-dev-APK
           path: appsrc/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
