@@ -35,6 +35,19 @@ jobs:
           unzip -q XiaoDingPriceBook-V1-dev-Source.zip -d appsrc
           test -f appsrc/settings.gradle
 
+      - name: Fix Kotlin dependencies
+        run: |
+          cat >> appsrc/app/build.gradle <<'EOF'
+
+          configurations.configureEach {
+              resolutionStrategy {
+                  force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+              }
+          }
+          EOF
+
       - name: Compile APK
         working-directory: appsrc
         run: gradle assembleDebug --no-daemon
